@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SK Mendum, Lenggeng</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Source+Sans+3:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F7F1E3;
+    --paper-deep:#EFE5CC;
+    --ink:#222A1E;
+    --padi-green:#2F5233;
+    --padi-green-deep:#1F3923;
+    --clay:#C2703D;
+    --clay-deep:#9A5429;
+    --gold:#E0A93B;
+    --line:#D8CBA5;
+    --white:#FFFCF4;
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Source Sans 3', sans-serif;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+
+  h1,h2,h3,.display{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    color:var(--padi-green-deep);
+    line-height:1.1;
+  }
+
+  .eyebrow{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.75rem;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--clay-deep);
+  }
+
+  a{color:inherit;}
+
+  .wrap{
+    max-width:1080px;
+    margin:0 auto;
+    padding:0 32px;
+  }
+
+  .top-fixed{
+    position:sticky; top:0; z-index:60;
+  }
+
+  /* ===== NAV ===== */
+  nav{
+    background:rgba(247,241,227,0.92);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  nav .wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    padding-top:16px; padding-bottom:16px;
+  }
+  .brand{
+    display:flex; align-items:center; gap:10px;
+    font-family:'Fraunces', serif; font-weight:700; font-size:1.05rem;
+    color:var(--padi-green-deep);
+  }
+  .brand-mark{
+    width:34px; height:34px; border-radius:50%;
+    background:var(--padi-green);
+    display:flex; align-items:center; justify-content:center;
+    color:var(--gold); font-family:'Fraunces',serif; font-weight:700; font-size:1rem;
+  }
+  .navlinks{display:flex; gap:28px; font-size:0.92rem; font-weight:500;}
+  .navlinks a{text-decoration:none; opacity:0.8; transition:opacity .2s;}
+  .navlinks a:hover{opacity:1;}
+  @media(max-width:680px){ .navlinks{display:none;} }
+
+  /* ===== HERO ===== */
+  .hero{
+    position:relative;
+    padding:96px 0 80px;
+    overflow:hidden;
+  }
+  .hero::before{
+    content:"";
+    position:absolute; right:-120px; top:-160px;
+    width:480px; height:480px; border-radius:50%;
+    background:radial-gradient(circle at 30% 30%, var(--gold) 0%, transparent 70%);
+    opacity:0.35;
+  }
+  .hero .wrap{position:relative; z-index:1;}
+  .hero .eyebrow{margin-bottom:18px;}
+  .hero h1{
+    font-size:clamp(2.6rem, 5.6vw, 4.4rem);
+    max-width:14ch;
+  }
+  .hero p.lede{
+    margin-top:24px;
+    max-width:46ch;
+    font-size:1.15rem;
+    color:#3C4632;
+  }
+  .hero-meta{
+    margin-top:40px;
+    display:flex; flex-wrap:wrap; gap:14px;
+  }
+  .pill{
+    border:1px solid var(--padi-green);
+    color:var(--padi-green-deep);
+    padding:8px 16px;
+    border-radius:999px;
+    font-size:0.85rem;
+    font-weight:600;
+    font-family:'JetBrains Mono', monospace;
+  }
+
+  /* ===== STATS STRIP ===== */
+  .stats{
+    background:var(--padi-green-deep);
+    color:var(--white);
+  }
+  .stats .wrap{
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+    gap:0;
+  }
+  .stat{
+    padding:36px 24px;
+    border-left:1px solid rgba(255,255,255,0.12);
+  }
+  .stat:first-child{border-left:none;}
+  .stat .num{
+    font-family:'Fraunces', serif; font-weight:700;
+    font-size:2.2rem; color:var(--gold);
+  }
+  .stat .label{
+    margin-top:6px; font-size:0.85rem; color:#CBD6C4;
+  }
+  @media(max-width:760px){
+    .stats .wrap{grid-template-columns:repeat(2,1fr);}
+    .stat:nth-child(3){border-left:none;}
+  }
+
+  /* ===== SECTION shared ===== */
+  section{padding:96px 0;}
+  .section-head{max-width:56ch; margin-bottom:56px;}
+  .section-head .eyebrow{margin-bottom:14px;}
+  .section-head h2{font-size:clamp(1.9rem,3.4vw,2.6rem);}
+  .section-head p{margin-top:16px; color:#4A5640;}
+
+  /* ===== HISTORY — the growing-ladder signature ===== */
+  .history{background:var(--paper-deep);}
+  .ladder{
+    position:relative;
+    border-left:2px solid var(--padi-green);
+    margin-left:14px;
+    padding-left:40px;
+    display:flex; flex-direction:column; gap:48px;
+  }
+  .rung{position:relative;}
+  .rung::before{
+    content:"";
+    position:absolute; left:-49px; top:4px;
+    width:16px; height:16px; border-radius:50%;
+    background:var(--gold);
+    border:3px solid var(--paper-deep);
+    outline:2px solid var(--padi-green);
+  }
+  .rung .yr{
+    font-family:'JetBrains Mono', monospace;
+    font-weight:600; color:var(--clay-deep);
+    font-size:0.95rem; margin-bottom:6px; display:block;
+  }
+  .rung h3{font-size:1.3rem; margin-bottom:8px;}
+  .rung p{max-width:58ch; color:#3C4632;}
+
+  /* ===== ABOUT / CARDS ===== */
+  .cards{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:24px;
+  }
+  @media(max-width:760px){ .cards{grid-template-columns:1fr;} }
+  .card{
+    background:var(--white);
+    border:1px solid var(--line);
+    border-radius:4px;
+    padding:32px;
+  }
+  .card .icon{
+    width:42px;height:42px;border-radius:50%;
+    background:var(--padi-green); color:var(--gold);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Fraunces',serif; font-weight:700; margin-bottom:18px;
+  }
+  .card h3{font-size:1.1rem; margin-bottom:8px;}
+  .card p{font-size:0.95rem; color:#4A5640;}
+
+  /* ===== CO-CURRICULAR ===== */
+  .cocurricular{background:var(--padi-green-deep); color:var(--white);}
+  .cocurricular .section-head h2{color:var(--white);}
+  .cocurricular .section-head p{color:#CBD6C4;}
+  .cocurricular .eyebrow{color:var(--gold);}
+  .chips{display:flex; flex-wrap:wrap; gap:14px;}
+  .chip{
+    border:1px solid rgba(255,255,255,0.25);
+    padding:14px 22px; border-radius:999px;
+    font-family:'Fraunces',serif; font-size:1.05rem;
+    display:flex; align-items:center; gap:10px;
+  }
+  .chip .dot{width:8px;height:8px;border-radius:50%; background:var(--gold);}
+
+  /* ===== TICKER ===== */
+  .ticker-bar{
+    background:var(--clay-deep);
+    color:var(--white);
+    overflow:hidden;
+    position:relative;
+    display:flex;
+    align-items:center;
+  }
+  .ticker-label{
+    flex-shrink:0;
+    background:var(--padi-green-deep);
+    color:var(--gold);
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.72rem;
+    text-transform:uppercase;
+    letter-spacing:0.08em;
+    padding:9px 16px;
+    z-index:2;
+    display:flex; align-items:center; gap:6px;
+  }
+  .ticker-label .blip{
+    width:7px; height:7px; border-radius:50%;
+    background:var(--gold);
+    animation:blip 1.6s infinite;
+  }
+  @keyframes blip{
+    0%,100%{opacity:1;}
+    50%{opacity:0.25;}
+  }
+  .ticker-track-wrap{
+    flex:1;
+    overflow:hidden;
+    white-space:nowrap;
+  }
+  .ticker-track{
+    display:inline-flex;
+    white-space:nowrap;
+    animation:scrollTicker 28s linear infinite;
+    padding-left:100%;
+  }
+  .ticker-track span{
+    font-size:0.85rem;
+    padding:9px 0;
+  }
+  .ticker-track .sep{
+    margin:0 28px;
+    color:var(--gold);
+    opacity:0.7;
+  }
+  @keyframes scrollTicker{
+    from{transform:translateX(0);}
+    to{transform:translateX(-100%);}
+  }
+  .ticker-close{
+    flex-shrink:0;
+    background:none; border:none;
+    color:var(--white); opacity:0.7;
+    font-size:1.1rem; line-height:1;
+    padding:8px 16px; cursor:pointer; z-index:2;
+  }
+  .ticker-close:hover{opacity:1;}
+  .ticker-bar.hidden{display:none;}
+
+  @media (prefers-reduced-motion: reduce){
+    .ticker-track{animation:none; padding-left:16px;}
+  }
+
+  /* ===== NOTICES ===== */
+  .notices{background:var(--paper-deep);}
+  .notice-list{display:flex; flex-direction:column; gap:0; border-top:1px solid var(--line);}
+  .notice{
+    display:grid; grid-template-columns:120px 1fr auto;
+    gap:24px; align-items:start;
+    padding:24px 0; border-bottom:1px solid var(--line);
+  }
+  @media(max-width:680px){
+    .notice{grid-template-columns:1fr; gap:6px;}
+  }
+  .notice .date{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.82rem; color:var(--clay-deep); padding-top:2px;
+  }
+  .notice h3{font-size:1.05rem; margin-bottom:4px; font-weight:600;}
+  .notice p{font-size:0.92rem; color:#4A5640;}
+  .tag{
+    align-self:start;
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.7rem; text-transform:uppercase; letter-spacing:0.06em;
+    padding:5px 10px; border-radius:999px;
+    background:var(--padi-green); color:var(--white);
+    white-space:nowrap;
+  }
+  .tag.urgent{background:var(--clay);}
+
+  /* ===== CONTACT ===== */
+  .contact .wrap{
+    display:grid; grid-template-columns:1.1fr 0.9fr; gap:56px; align-items:start;
+  }
+  @media(max-width:760px){ .contact .wrap{grid-template-columns:1fr;} }
+  .contact-card{
+    background:var(--clay); color:var(--white);
+    padding:40px; border-radius:4px;
+  }
+  .contact-card h3{color:var(--white); font-size:1.4rem; margin-bottom:18px;}
+  .contact-row{
+    display:flex; gap:14px; margin-bottom:16px; font-size:0.95rem;
+  }
+  .contact-row .k{
+    font-family:'JetBrains Mono', monospace; font-size:0.78rem;
+    text-transform:uppercase; letter-spacing:0.08em; opacity:0.85;
+    width:90px; flex-shrink:0; padding-top:2px;
+  }
+
+  .form-card{
+    background:var(--white);
+    border:1px solid var(--line);
+    border-radius:4px;
+    padding:36px;
+  }
+  .form-card h3{font-size:1.2rem; margin-bottom:6px;}
+  .form-card .hint{font-size:0.88rem; color:#6B7563; margin-bottom:24px;}
+  .field{margin-bottom:18px;}
+  .field label{
+    display:block; font-size:0.82rem; font-weight:600;
+    color:var(--padi-green-deep); margin-bottom:6px;
+  }
+  .field input, .field textarea, .field select{
+    width:100%;
+    border:1px solid var(--line);
+    background:var(--paper);
+    border-radius:4px;
+    padding:11px 13px;
+    font-family:'Source Sans 3', sans-serif;
+    font-size:0.95rem;
+    color:var(--ink);
+  }
+  .field input:focus, .field textarea:focus, .field select:focus{
+    outline:2px solid var(--padi-green);
+    outline-offset:1px;
+  }
+  .field textarea{resize:vertical; min-height:100px;}
+  .submit-btn{
+    background:var(--padi-green-deep);
+    color:var(--white);
+    border:none;
+    padding:13px 28px;
+    border-radius:4px;
+    font-family:'Source Sans 3', sans-serif;
+    font-weight:600;
+    font-size:0.95rem;
+    cursor:pointer;
+    transition:background .2s;
+  }
+  .submit-btn:hover{background:var(--padi-green);}
+  .form-status{
+    margin-top:14px;
+    font-size:0.88rem;
+    display:none;
+  }
+  .form-status.show{display:block;}
+  .form-status.ok{color:var(--padi-green-deep);}
+
+  /* ===== FOOTER ===== */
+  footer{
+    border-top:1px solid var(--line);
+    padding:36px 0;
+  }
+  footer .wrap{
+    display:flex; justify-content:space-between; align-items:center;
+    font-size:0.85rem; color:#6B7563;
+    flex-wrap:wrap; gap:10px;
+  }
+
+  ::selection{background:var(--gold); color:var(--ink);}
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+  }
+</style>
+</head>
+<body>
+
+<div class="top-fixed" id="topFixed">
+<div class="ticker-bar" id="tickerBar">
+  <span class="ticker-label"><span class="blip"></span> Makluman</span>
+  <div class="ticker-track-wrap">
+    <div class="ticker-track">
+      <span>Mesyuarat Agung PIBG — 15 Jul 2026, 9.00 pagi di Dewan SK Mendum.</span>
+      <span class="sep">●</span>
+      <span>Hari Sukan Tahunan — 5 Jul 2026 di Padang SK Mendum. Murid pakai pakaian sukan.</span>
+      <span class="sep">●</span>
+      <span>Pendaftaran murid Tahun 1 sesi baharu kini dibuka di pejabat sekolah.</span>
+      <span class="sep">●</span>
+      <span>Mesyuarat Agung PIBG — 15 Jul 2026, 9.00 pagi di Dewan SK Mendum.</span>
+      <span class="sep">●</span>
+      <span>Hari Sukan Tahunan — 5 Jul 2026 di Padang SK Mendum. Murid pakai pakaian sukan.</span>
+      <span class="sep">●</span>
+      <span>Pendaftaran murid Tahun 1 sesi baharu kini dibuka di pejabat sekolah.</span>
+    </div>
+  </div>
+  <button class="ticker-close" id="tickerClose" aria-label="Tutup makluman">&times;</button>
+</div>
+
+<nav>
+  <div class="wrap">
+    <div class="brand">
+      <span class="brand-mark">M</span>
+      SK Mendum
+    </div>
+    <div class="navlinks">
+      <a href="#sejarah">Sejarah</a>
+      <a href="#tentang">Tentang Kami</a>
+      <a href="#kokurikulum">Kokurikulum</a>
+      <a href="#makluman">Makluman</a>
+      <a href="#hubungi">Hubungi</a>
+    </div>
+  </div>
+</nav>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow">Kod Sekolah NBA4006 · Ditubuhkan 1948</span>
+    <h1>Sekolah Kebangsaan Mendum</h1>
+    <p class="lede">Sebuah sekolah rendah kerajaan di Kampung Sungai Bunga, daerah Lenggeng, Negeri Sembilan — membesar dari tiga bilik darjah berdinding pelupuh bertam kepada sebuah komuniti pembelajaran sepenuh Tahun 1 hingga Tahun 6.</p>
+    <div class="hero-meta">
+      <span class="pill">78 murid</span>
+      <span class="pill">12 orang guru</span>
+      <span class="pill">Lenggeng, Negeri Sembilan</span>
+    </div>
+  </div>
+</header>
+
+<div class="stats">
+  <div class="wrap">
+    <div class="stat">
+      <div class="num">1948</div>
+      <div class="label">Tahun ditubuhkan</div>
+    </div>
+    <div class="stat">
+      <div class="num">78</div>
+      <div class="label">Jumlah murid</div>
+    </div>
+    <div class="stat">
+      <div class="num">12</div>
+      <div class="label">Tenaga pengajar</div>
+    </div>
+    <div class="stat">
+      <div class="num">Y1–Y6</div>
+      <div class="label">Tahap persekolahan</div>
+    </div>
+  </div>
+</div>
+
+<section class="history" id="sejarah">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Sejarah</span>
+      <h2>Dari tiga bilik darjah, ke sekolah penuh</h2>
+      <p>Setiap penanda di bawah ialah titik sebenar dalam pertumbuhan sekolah — dari bangunan kayu bergotong-royong sehingga menjadi sekolah lengkap Tahun 1 hingga Tahun 6.</p>
+    </div>
+
+    <div class="ladder">
+      <div class="rung">
+        <span class="yr">12 Jun 1948</span>
+        <h3>Sekolah dibuka berhampiran Masjid Kg. Mendum</h3>
+        <p>Bangunan asal didirikan secara bergotong-royong oleh penduduk kampung, dengan dinding diperbuat daripada pelupuh bertam yang dianyam. Hanya tiga bilik darjah disediakan.</p>
+      </div>
+      <div class="rung">
+        <span class="yr">Selepas Darurat</span>
+        <h3>Berpindah ke tapak sekarang</h3>
+        <p>Bangunan sekolah berpindah ke lokasi yang kekal digunakan hingga hari ini, mengekalkan semangat gotong-royong dalam pembinaannya.</p>
+      </div>
+      <div class="rung">
+        <span class="yr">1948–1990</span>
+        <h3>Darjah 1 hingga Darjah 3 sahaja</h3>
+        <p>Murid yang menamatkan Darjah 3 di SK Mendum meneruskan persekolahan Darjah 4 di SK Pusat Lenggeng (kini SK Dato' Klana Putra, Lenggeng).</p>
+      </div>
+      <div class="rung">
+        <span class="yr">Akhir 1990</span>
+        <h3>Bangunan baharu disiapkan</h3>
+        <p>Sekolah menerima tambahan bangunan baharu, membuka ruang untuk berkembang menjadi sekolah sepenuh masa.</p>
+      </div>
+      <div class="rung">
+        <span class="yr">1991 – kini</span>
+        <h3>Lembaran baharu: Tahun 4 kekal di SK Mendum</h3>
+        <p>Buat julung kalinya, murid Tahun 4 meneruskan persekolahan rendah mereka sepenuhnya di SK Mendum — tradisi yang berterusan hingga ke hari ini.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="tentang">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Tentang Kami</span>
+      <h2>Komuniti kecil, perhatian yang rapat</h2>
+      <p>Terletak di kawasan luar bandar Kampung Sungai Bunga, SK Mendum mengekalkan suasana pembelajaran yang akrab antara guru dan murid, dengan tumpuan kepada kecemerlangan akademik dan pembinaan sahsiah.</p>
+    </div>
+
+    <div class="cards">
+      <div class="card">
+        <div class="icon">A</div>
+        <h3>Kecemerlangan Akademik</h3>
+        <p>Bilik darjah dilengkapi bahan pembelajaran asas, dengan guru mengamalkan pelbagai strategi pengajaran serta penyertaan aktif dalam program motivasi dan pertandingan akademik.</p>
+      </div>
+      <div class="card">
+        <div class="icon">S</div>
+        <h3>Sahsiah & Pembangunan Diri</h3>
+        <p>Pendekatan holistik yang menggabungkan pencapaian akademik dengan pembentukan nilai murni, disiplin dan tanggungjawab dalam kalangan murid.</p>
+      </div>
+      <div class="card">
+        <div class="icon">K</div>
+        <h3>Keterlibatan Komuniti</h3>
+        <p>Sekolah aktif menganjurkan program dan aktiviti bersama PIBG dan penduduk kampung, mengukuhkan semangat kekitaan dalam masyarakat Lenggeng.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cocurricular" id="kokurikulum">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Kokurikulum</span>
+      <h2>Belajar tidak terhenti di pintu kelas</h2>
+      <p>Murid digalakkan meneroka bakat dan minat melalui kelab dan pasukan yang memupuk kerjasama, kepimpinan dan disiplin.</p>
+    </div>
+    <div class="chips">
+      <span class="chip"><span class="dot"></span> Bola Sepak</span>
+      <span class="chip"><span class="dot"></span> Bola Tampar</span>
+      <span class="chip"><span class="dot"></span> Kelab Seni</span>
+      <span class="chip"><span class="dot"></span> Sukan Tahunan</span>
+      <span class="chip"><span class="dot"></span> Program Keagamaan</span>
+    </div>
+  </div>
+</section>
+
+<section class="notices" id="makluman">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Makluman</span>
+      <h2>Pengumuman & Aktiviti Terkini</h2>
+      <p>Kemas kini terbaharu mengenai aktiviti, cuti dan program sekolah. Hubungi pejabat sekolah untuk sebarang pertanyaan lanjut.</p>
+    </div>
+
+    <div class="notice-list">
+      <div class="notice">
+        <span class="date">15 Jul 2026</span>
+        <div>
+          <h3>Mesyuarat Agung PIBG</h3>
+          <p>Semua ibu bapa/penjaga dijemput hadir di Dewan SK Mendum pada jam 9.00 pagi untuk mesyuarat tahunan PIBG.</p>
+        </div>
+        <span class="tag">PIBG</span>
+      </div>
+      <div class="notice">
+        <span class="date">5 Jul 2026</span>
+        <div>
+          <h3>Hari Sukan Tahunan</h3>
+          <p>Acara sukan tahunan akan diadakan di Padang SK Mendum. Murid dikehendaki memakai pakaian sukan sekolah.</p>
+        </div>
+        <span class="tag">Acara</span>
+      </div>
+      <div class="notice">
+        <span class="date">1 Jul 2026</span>
+        <div>
+          <h3>Pendaftaran Murid Tahun 1 (Sesi Baharu)</h3>
+          <p>Pendaftaran murid baharu Tahun 1 dibuka di pejabat sekolah. Sila bawa salinan sijil kelahiran dan MyKid.</p>
+        </div>
+        <span class="tag urgent">Penting</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="hubungi">
+  <div class="wrap">
+    <div>
+      <div class="section-head" style="margin-bottom:32px;">
+        <span class="eyebrow">Hubungi Kami</span>
+        <h2>Lawati atau hubungi sekolah</h2>
+        <p>Ibu bapa di Kampung Sungai Bunga dan kawasan sekitarnya dialu-alukan untuk menghubungi pihak sekolah bagi sebarang pertanyaan mengenai pendaftaran dan persekolahan.</p>
+      </div>
+
+      <div class="form-card">
+        <h3>Hantar Pertanyaan</h3>
+        <p class="hint">Isikan borang di bawah dan pihak sekolah akan menghubungi anda secepat mungkin.</p>
+        <form id="contactForm">
+          <div class="field">
+            <label for="cf-name">Nama Penuh</label>
+            <input type="text" id="cf-name" name="name" required>
+          </div>
+          <div class="field">
+            <label for="cf-phone">No. Telefon</label>
+            <input type="tel" id="cf-phone" name="phone" required>
+          </div>
+          <div class="field">
+            <label for="cf-topic">Berkaitan</label>
+            <select id="cf-topic" name="topic">
+              <option>Pendaftaran Murid</option>
+              <option>PIBG</option>
+              <option>Akademik</option>
+              <option>Lain-lain</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="cf-msg">Mesej</label>
+            <textarea id="cf-msg" name="message" required></textarea>
+          </div>
+          <button type="submit" class="submit-btn">Hantar Mesej</button>
+          <p class="form-status" id="formStatus"></p>
+        </form>
+      </div>
+    </div>
+
+    <div class="contact-card">
+      <h3>Maklumat Sekolah</h3>
+      <div class="contact-row">
+        <span class="k">Nama</span>
+        <span>SK Mendum, Lenggeng</span>
+      </div>
+      <div class="contact-row">
+        <span class="k">Kod</span>
+        <span>NBA4006</span>
+      </div>
+      <div class="contact-row">
+        <span class="k">Alamat</span>
+        <span>71750 Lenggeng, Negeri Sembilan Darul Khusus, Malaysia</span>
+      </div>
+      <div class="contact-row">
+        <span class="k">Daerah</span>
+        <span>Seremban, Negeri Sembilan</span>
+      </div>
+      <div class="contact-row">
+        <span class="k">Telefon</span>
+        <span>06-XXX XXXX (pejabat sekolah)</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© SK Mendum, Lenggeng. Sejak 1948.</span>
+    <span>Dibina dengan semangat gotong-royong.</span>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('tickerClose').addEventListener('click', function(){
+    document.getElementById('tickerBar').classList.add('hidden');
+  });
+
+  const form = document.getElementById('contactForm');
+  const status = document.getElementById('formStatus');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    // NOTE: this currently just confirms locally.
+    // To make this live, point it at a backend endpoint, e.g.:
+    // fetch('/api/contact', { method: 'POST', body: new FormData(form) })
+    status.textContent = 'Terima kasih! Mesej anda telah diterima dan pihak sekolah akan menghubungi anda tidak lama lagi.';
+    status.className = 'form-status show ok';
+    form.reset();
+  });
+</script>
+</body>
+</html>
